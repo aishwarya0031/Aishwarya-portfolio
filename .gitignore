@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Mac files
+.DS_Store
+
+# Private contact submissions
+backend/data/messages.json

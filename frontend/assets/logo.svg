@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" role="img" aria-label="Aishwarya Deshmukh">
+  <g fill="none" stroke="#F5F3FA" stroke-width="4" stroke-linejoin="miter">
+    <path d="M6 54 22 10l16 44"/><path d="M46 54V10h2a22 22 0 0 1 0 44z"/>
+  </g>
+  <path d="M12 38h34" stroke="#A78BFA" stroke-width="4" fill="none"/>
+  <text x="88" y="29" font-family="'Bricolage Grotesque','Segoe UI',Arial,sans-serif" font-size="24" font-weight="700" fill="#F5F3FA" letter-spacing="-.5">Aishwarya</text>
+  <text x="88" y="53" font-family="'Bricolage Grotesque','Segoe UI',Arial,sans-serif" font-size="24" font-weight="400" fill="#AAA3B8" letter-spacing="-.5">Deshmukh</text>
+</svg>
