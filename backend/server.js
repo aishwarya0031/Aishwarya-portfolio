@@ -19,7 +19,11 @@ app.use(helmet({
       "script-src": ["'self'", "https://cdnjs.cloudflare.com"],
       "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       "font-src": ["'self'", "https://fonts.gstatic.com"],
-      "connect-src": ["'self'", "https://api.github.com", "https://github-contributions-api.jogruber.de"],
+      "connect-src": [
+  "'self'",
+  "https://api.github.com",
+  "https://github-contributions-api.jogruber.de",
+  "https://formspree.io"],
       "img-src": ["'self'", "data:"]
     }
   }

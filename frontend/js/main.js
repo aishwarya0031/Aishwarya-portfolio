@@ -620,11 +620,7 @@
     If using Live Server on port 5500, it connects to port 5001.
   */
 
-  const API =
-    window.PORTFOLIO_API_URL ??
-    (location.port === "5500"
-      ? "http://localhost:5001"
-      : "");
+  const API = "https://formspree.io/f/xjyrrary";
 
   // Field validation rules
   const rules = {
