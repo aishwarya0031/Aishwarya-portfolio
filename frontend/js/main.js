@@ -1,4 +1,3 @@
-
 /*
   Aishwarya Deshmukh Portfolio
   Features:
@@ -6,7 +5,7 @@
   - Responsive navigation
   - Live GitHub activity
   - Contact form validation
-  - Backend integration
+  - Formspree contact form
   - Reduced-motion accessibility
 */
 
@@ -368,7 +367,7 @@
 
   const profileUrl = `https://github.com/${USER}`;
 
-  // Cache GitHub responses for one hour.
+  // Cache GitHub responses for five minutes.
   const cached = async (key, url, ttl = 5 * 60 * 1000) => {
     try {
       const cache = JSON.parse(
@@ -430,15 +429,15 @@
 
     // Contribution graph
     try {
-    const response = await fetch("/api/github/contributions", {
-  cache: "no-store"
-});
+      const response = await fetch("/api/github/contributions", {
+        cache: "no-store"
+      });
 
-if (!response.ok) {
-  throw new Error(`Contribution API error: ${response.status}`);
-}
+      if (!response.ok) {
+        throw new Error(`Contribution API error: ${response.status}`);
+      }
 
-const data = await response.json();
+      const data = await response.json();
 
       const days = data.contributions || [];
 
@@ -508,7 +507,7 @@ const data = await response.json();
       }
 
       const totalCount = data.total?.lastYear ??
-  days.reduce((sum, day) => sum + (Number(day.count) || 0), 0);
+        days.reduce((sum, day) => sum + (Number(day.count) || 0), 0);
 
       if (total) {
         total.textContent =
@@ -616,13 +615,7 @@ const data = await response.json();
   const button = $("button[type='submit']", form) || $("button", form);
   const label = button ? $("span", button) : null;
 
-  /*
-    Express serves both frontend and backend.
-
-    On port 5001, the relative URL works automatically.
-    If using Live Server on port 5500, it connects to port 5001.
-  */
-
+  // Messages are sent directly to Formspree.
   const API = "https://formspree.io/f/xjyrrary";
 
   // Field validation rules
@@ -681,9 +674,21 @@ const data = await response.json();
     }
   });
 
-  // Submit contact form
+  // Submit contact form to Formspree
+  let sending = false;
+
+  const setButton = (text, disabled) => {
+    if (!button) return;
+    button.disabled = disabled;
+    if (label) label.textContent = text;
+    else button.textContent = text;
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Ignore repeat clicks or Enter presses while a request is in progress
+    if (sending) return;
 
     status.textContent = "";
     status.className = "";
@@ -704,64 +709,64 @@ const data = await response.json();
       ])
     );
 
-    if (button) button.disabled = true;
-    if (label) label.textContent = "Sending...";
-    else if (button) button.textContent = "Sending...";
+    // Formspree uses _subject as the subject line of the email it sends you
+    data._subject = `Portfolio: ${data.subject}`;
+
+    sending = true;
+    setButton("Sending...", true);
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const response = await fetch(
-        `${API}/api/contact`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(data)
-        }
-      );
+      const response = await fetch(API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
 
       const result = await response.json().catch(() => ({}));
 
-      if (!response.ok) {
+      if (!response.ok || result.ok === false) {
+        const detail =
+          (Array.isArray(result.errors) &&
+            result.errors.map((e) => e.message).filter(Boolean).join(" ")) ||
+          result.error;
+
         throw new Error(
-          result.message || "The server rejected your message."
+          detail || `The message could not be sent (error ${response.status}).`
         );
       }
 
       status.className = "ok";
-      status.textContent =
-        "Thanks! Your message was received and saved.";
+      status.textContent = "Thanks! Your message was sent. I will reply by email.";
 
       form.reset();
 
       Object.keys(rules).forEach((field) => {
         const element = form.elements[field];
-
-        if (element) {
-          element.removeAttribute("aria-invalid");
-        }
+        if (element) element.removeAttribute("aria-invalid");
 
         const errorElement = $(`#e-${field}`);
-
-        if (errorElement) {
-          errorElement.textContent = "";
-        }
+        if (errorElement) errorElement.textContent = "";
       });
     } catch (error) {
       status.className = "err";
 
       status.textContent =
-        error instanceof TypeError
-          ? "Couldn't reach the server. Make sure your backend is running."
-          : error.message;
+        error.name === "AbortError"
+          ? "The request timed out. Please try again."
+          : error instanceof TypeError
+            ? "Couldn't send your message. Check your internet connection and try again, or email aishwaryadeshmukh.tech@gmail.com."
+            : error.message;
     } finally {
-      if (button) button.disabled = false;
-
-      if (label) {
-        label.textContent = "Send message";
-      } else if (button) {
-        button.textContent = "Send message";
-      }
+      clearTimeout(timer);
+      sending = false;
+      setButton("Send message", false);
     }
   });
 

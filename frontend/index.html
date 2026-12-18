@@ -14,6 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/v2.css">
 <noscript><style>.loader{display:none!important}</style></noscript>
 </head>
 <body>
@@ -55,12 +56,36 @@
         <li><a href="https://leetcode.com/u/Aishwarya_031/" target="_blank" rel="noopener">LeetCode</a></li>
       </ul>
     </div>
-    <div class="hero-art" id="art" aria-hidden="true">
-      <svg class="blueprint" viewBox="0 0 400 480"><g fill="none" stroke="currentColor" stroke-width=".6"><circle cx="200" cy="250" r="170"/><circle cx="200" cy="250" r="120" stroke-dasharray="2 5"/><path d="M0 250h400M200 0v480M30 80l340 340M370 80 30 420" opacity=".5"/></g></svg>
-      <div class="arch"><img id="portrait" src="assets/profile.jpg" alt="" width="320" height="400" decoding="async"><svg class="arch-mark"><use href="#ad"/></svg></div>
-      <span class="chip c1">Java &middot; Python &middot; JavaScript</span><span class="chip c2">MERN &amp; Spring Boot</span><span class="chip c3">Generative AI</span>
+    
+<div class="hero-side">
+  <div class="hero-art" id="art" aria-hidden="true">
+    <svg class="blueprint" viewBox="0 0 400 480">
+      <g fill="none" stroke="currentColor" stroke-width=".6">
+        <circle cx="200" cy="250" r="170"/>
+        <circle cx="200" cy="250" r="120" stroke-dasharray="2 5"/>
+        <path d="M0 250h400M200 0v480M30 80l340 340M370 80 30 420" opacity=".5"/>
+      </g>
+    </svg>
+
+    <div class="arch">
+      <img id="portrait" src="assets/profile.jpg" alt="" width="320" height="400" decoding="async">
+      <svg class="arch-mark"><use href="#ad"/></svg>
     </div>
+
+    <span class="chip c1">Java &middot; Python &middot; JavaScript</span>
+    <span class="chip c2">MERN &amp; Spring Boot</span>
+    <span class="chip c3">Generative AI</span>
   </div>
+
+  <div class="term" role="img" aria-label="Animated terminal showing Git, Python, Java and Node.js commands">
+    <div class="term-bar">
+      <i></i><i></i><i></i>
+      <span>~/projects</span>
+    </div>
+    <pre class="term-body" id="term"></pre>
+  </div>
+</div>
+
   <a class="scroll" href="#about" aria-label="Scroll to About"><i></i></a>
 </section>
 
@@ -72,6 +97,7 @@
       <p>I like working across the stack: building web interfaces, wiring them to Node.js and Express services, and exploring how machine learning and generative AI can power practical tools. My projects range from a MERN trading platform to an AI storybook generator, and I treat each one as a chance to get better at design, testing and clear code.</p>
       <p>I also practise problem solving on LeetCode and I'm looking for opportunities to contribute to meaningful software projects.</p>
     </div>
+    
     <dl class="facts" data-r>
       <div><dt>Education</dt><dd>B.Tech, Computer Science Engineering<br><span>MIT ADT University, Pune</span></dd></div>
       <div><dt>Specialization</dt><dd>Artificial Intelligence &amp; Analytics</dd></div>
@@ -79,6 +105,7 @@
       <div><dt>Beyond code</dt><dd>State-level gold medalist in Kabaddi, university-level gold in Cricket, photography</dd></div>
     </dl>
   </div>
+  
 </div></section>
 
 <section class="sec" id="skills"><div class="wrap">
@@ -152,5 +179,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/fx.js" defer></script>
+<script src="js/v2.js" defer></script>
 </body>
 </html>
