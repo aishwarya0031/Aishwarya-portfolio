@@ -369,7 +369,7 @@
   const profileUrl = `https://github.com/${USER}`;
 
   // Cache GitHub responses for one hour.
-  const cached = async (key, url, ttl = 36e5) => {
+  const cached = async (key, url, ttl = 5 * 60 * 1000) => {
     try {
       const cache = JSON.parse(
         sessionStorage.getItem(key) || "null"
@@ -430,10 +430,15 @@
 
     // Contribution graph
     try {
-      const data = await cached(
-        "gh-contrib",
-        `https://github-contributions-api.jogruber.de/v4/${USER}?y=last`
-      );
+    const response = await fetch("/api/github/contributions", {
+  cache: "no-store"
+});
+
+if (!response.ok) {
+  throw new Error(`Contribution API error: ${response.status}`);
+}
+
+const data = await response.json();
 
       const days = data.contributions || [];
 
@@ -502,10 +507,8 @@
         `;
       }
 
-      const totalCount = days.reduce(
-        (sum, day) => sum + (Number(day.count) || 0),
-        0
-      );
+      const totalCount = data.total?.lastYear ??
+  days.reduce((sum, day) => sum + (Number(day.count) || 0), 0);
 
       if (total) {
         total.textContent =
