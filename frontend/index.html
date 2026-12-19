@@ -14,16 +14,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/intro.css">
 <link rel="stylesheet" href="css/v2.css">
-<noscript><style>.loader{display:none!important}</style></noscript>
+<noscript><style>.intro{display:none!important}</style></noscript>
 </head>
 <body>
 <!-- Shared AD monogram: A and D joined by one accent-coloured crossbar -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ad" viewBox="0 0 74 64"><g fill="none" stroke="currentColor" stroke-width="4" pathLength="1"><path class="d" d="M6 54 22 10l16 44"/><path class="d" d="M46 54V10h2a22 22 0 0 1 0 44z"/></g><path class="d bridge" d="M12 38h34" fill="none" stroke="var(--accent,#A78BFA)" stroke-width="4"/></symbol></svg>
 
-<div class="loader" id="loader" aria-hidden="true">
-  <svg class="loader-mark" viewBox="0 0 74 64"><g fill="none" stroke="#F5F3FA" stroke-width="4"><path pathLength="1" d="M6 54 22 10l16 44"/><path pathLength="1" d="M46 54V10h2a22 22 0 0 1 0 44z"/></g><path pathLength="1" d="M12 38h34" fill="none" stroke="#A78BFA" stroke-width="4"/></svg>
-  <i class="loader-bar"><b></b></i>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="i-p t"></div><div class="i-p b"></div>
+  <div class="i-stage">
+    <div class="i-grid"></div>
+    <div class="i-mark" id="iMark">
+      <svg class="i-svg" viewBox="0 0 74 64">
+        <g class="i-guides" fill="none" stroke="#C4B5FD" stroke-width=".25">
+          <path class="g" pathLength="1" d="M-40 10H114"/><path class="g" pathLength="1" d="M-40 54H114"/>
+          <circle class="g" pathLength="1" cx="48" cy="32" r="22"/>
+          <path class="g" pathLength="1" d="M31.6 -16.4-.4 71.6"/><path class="g" pathLength="1" d="M12.4 -16.4 44.4 71.6"/>
+          <path class="g" pathLength="1" d="M46 -16V80"/>
+        </g>
+        <g class="i-nodes" fill="#A78BFA"><circle cx="22" cy="10" r="1.2"/><circle cx="6" cy="54" r="1.2"/><circle cx="38" cy="54" r="1.2"/><circle cx="46" cy="10" r="1.2"/><circle cx="46" cy="54" r="1.2"/></g>
+        <g fill="none" stroke="#F5F3FA" stroke-width="4"><path class="i-a" pathLength="1" d="M6 54 22 10l16 44"/><path class="i-d" pathLength="1" d="M46 54V10h2a22 22 0 0 1 0 44z"/></g>
+        <path class="i-bridge" pathLength="1" d="M12 38h34" fill="none" stroke="#A78BFA" stroke-width="4"/>
+        <circle class="i-ring" cx="46" cy="38" r="3" fill="none" stroke="#C4B5FD" stroke-width=".6"/>
+      </svg>
+    </div>
+    <p class="i-name" id="iName">Aishwarya Deshmukh</p>
+    <p class="i-sub">Computer Science Engineer &middot; AI &amp; Analytics</p>
+    <div class="i-count"><span id="iNum">000</span><i class="i-line"><b></b></i></div>
+    <span class="i-skip">Click to skip</span>
+  </div>
 </div>
 <div class="glow" id="glow" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
@@ -177,6 +198,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="js/intro.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/fx.js" defer></script>
 <script src="js/v2.js" defer></script>

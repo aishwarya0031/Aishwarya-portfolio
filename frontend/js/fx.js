@@ -57,7 +57,7 @@
   /* 2. Hero name reacts to cursor */
   const name = $('#name');
   if (name && fine) {
-    g.delayedCall(3.2, () => name.classList.add('free'));
+    g.delayedCall((window.__heroDelay ?? 1.15) + 2.1, () => name.classList.add('free'));
     const chars = $$('.ch', name); let px = -999, py = -999, ticking = false;
     const update = () => {
       ticking = false;

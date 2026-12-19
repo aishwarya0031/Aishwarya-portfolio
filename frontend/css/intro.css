@@ -1,0 +1,20 @@
+.intro{position:fixed;inset:0;z-index:300}
+.i-p{position:absolute;left:0;right:0;height:50.3%;background:var(--bg)}
+.i-p.t{top:0}.i-p.b{bottom:0}
+.i-stage{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.4rem}
+.i-grid{position:absolute;inset:0;opacity:0;background-image:linear-gradient(rgba(196,181,253,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(196,181,253,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(circle at center,#000 8%,transparent 62%);mask-image:radial-gradient(circle at center,#000 8%,transparent 62%)}
+.i-mark{position:relative;width:min(46vw,230px);aspect-ratio:74/64}
+.i-svg{display:block;width:100%;height:100%;overflow:visible}
+.i-svg .g,.i-a,.i-d,.i-bridge{stroke-dasharray:1;stroke-dashoffset:1}
+.i-nodes circle{opacity:0}
+.i-ring{opacity:0}
+.i-name{position:relative;display:flex;overflow:hidden;padding-bottom:.18em;font:700 clamp(1.4rem,3.4vw,2.1rem)/1 var(--display);letter-spacing:-.03em;color:var(--text)}
+.i-name span{display:inline-block}
+.i-sub{position:relative;font:11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.i-count{position:absolute;left:max(1.25rem,calc((100% - 1160px)/2));bottom:2rem;display:grid;gap:.6rem;font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.i-line{display:block;width:120px;height:1px;background:var(--line)}
+.i-line b{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.i-skip{position:absolute;right:max(1.25rem,calc((100% - 1160px)/2));bottom:2rem;font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);letter-spacing:.1em}
+/* the real navbar logo waits until the intro mark lands on it */
+.intro-on .brand .mark,.intro-on .brand span{opacity:0}
+.brand span{transition:opacity .5s}

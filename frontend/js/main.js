@@ -208,7 +208,7 @@
     });
 
     const timeline = gsap.timeline({
-      delay: 1.15,
+      delay: window.__heroDelay ?? 1.15,
       defaults: {
         ease: "power4.out"
       }
