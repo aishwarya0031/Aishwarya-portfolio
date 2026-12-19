@@ -1,53 +1,99 @@
 # Aishwarya Deshmukh: Developer Portfolio
 
-Dark, purple-accented portfolio with a custom AD monogram. Frontend: HTML, CSS and vanilla JavaScript with GSAP. Backend: Node.js and Express.
+Personal portfolio with a dark theme, a purple accent and a custom AD monogram.
 
-## Run it (one command)
-Requires Node.js 18+.
+- **Frontend:** HTML, CSS, vanilla JavaScript, GSAP and ScrollTrigger
+- **Backend:** Node.js and Express (serves the site and the GitHub activity API)
+- **Contact form:** Formspree
+
+## Features
+- Animated opening sequence with the AD logo
+- Animated hero, scroll reveals and project cards
+- Live GitHub activity (contribution graph, profile stats, languages)
+- Contact form with validation, loading, success and error states
+- Reduced-motion support: animations switch off for users who prefer less motion
+
+## Requirements
+Node.js 18 or newer.
+
+## Run locally
 ```bash
 cd backend
 npm install
-cp .env.example .env      # Windows: copy .env.example .env
+```
+
+Create a file named `backend/.env`:
+```
+PORT=5001
+FRONTEND_ORIGIN=http://127.0.0.1:5500
+GITHUB_TOKEN=your_github_token
+GITHUB_USERNAME=aishwarya0031
+```
+
+Start the server:
+```bash
 npm start
 ```
-Open **http://localhost:5000**. Express serves the frontend and the API together, so the contact form works with no extra setup.
 
-### Alternative: VS Code Live Server
-Run the backend as above, then open `frontend/index.html` with Live Server (`http://127.0.0.1:5500` or `http://localhost:5500`). The form posts to `http://localhost:5000`. For another origin, set `FRONTEND_ORIGIN` in `backend/.env`, or set `window.PORTFOLIO_API_URL` before `js/main.js` loads.
+Open **http://localhost:5001**. Express serves the frontend and the API together.
 
-## Structure
-```
-frontend/
-  index.html          all sections and content
-  css/style.css       design tokens (top of file) and styles
-  js/main.js          loader, nav, GSAP animation, GitHub data, contact form
-  assets/             logo.svg (lockup), favicon.svg, optional profile.jpg / resume.pdf
-  assets/projects/    optional project screenshots
-backend/
-  server.js           Express API, security middleware, static hosting
-  data/messages.json  saved contact messages
-```
+`.env` is ignored by git. Never commit it or share your token.
 
-## Things to add
-- `frontend/assets/profile.jpg`: shown in the hero arch. Without it the AD monogram is shown.
-- `frontend/assets/resume.pdf`: used by the Resume and Download buttons.
-- Project screenshots in `frontend/assets/projects/`, named `storybloom.png`, `tradesphere.png`, `voting.png`, `syllabus-notes.png`, `regex.png`, `auth.png`. Cards show a neutral placeholder until a file exists.
-- Live demo links: add an `<a>` next to the GitHub link on a card only when a demo exists.
+> Do not use Live Server for the full site. The GitHub graph loads from `/api/github/contributions`, which only exists on the Express server.
 
-## Editing content
-- **Currently exploring:** edit the `<ul class="explore">` list in `index.html` (marked with an EDIT HERE comment).
-- **Colours:** change the variables at the top of `css/style.css`.
+## Environment variables
 
-## GitHub activity
-Loaded in the browser at page load: the contribution graph from `github-contributions-api.jogruber.de` (a third-party service), and profile counts and languages from the GitHub REST API. Language percentages are by number of repositories (primary language). If a service is down or rate-limited, that block shows a link to your GitHub profile instead. Results are cached for an hour per browser session.
+| Variable | Purpose |
+|---|---|
+| `PORT` | Server port (default `5001`; hosts usually set it) |
+| `FRONTEND_ORIGIN` | Allowed origin for cross-origin requests |
+| `GITHUB_TOKEN` | Used by the server to read your contribution graph. Without it the graph shows "unavailable". |
+| `GITHUB_USERNAME` | GitHub username (default `aishwarya0031`) |
 
 ## Contact form
-`POST /api/contact` validates every field, rate-limits to 10 requests per 15 minutes per IP, and saves messages to `backend/data/messages.json`. **It does not send email.** Read messages in that file. For production, use a database or an email provider, set `FRONTEND_ORIGIN` to your exact domain, and serve over HTTPS.
+The form sends messages directly to Formspree. The endpoint is the `API` constant in `frontend/js/main.js`:
+```
+https://formspree.io/f/xjyrrary
+```
 
-## Fixes to the original backend
-- The localhost CORS pattern had doubled backslashes and never matched, so `http://localhost:5500` was rejected.
-- The email pattern excluded the letter "s", so addresses such as `sam@example.com` failed validation.
-- Malformed JSON now returns 400 instead of 500.
+View messages in the dashboard: https://formspree.io/forms/xjyrrary/submissions
 
-## Accessibility and motion
-Semantic landmarks, skip link, visible focus, labelled form fields with inline errors, and keyboard-operable menu (Esc closes it). With `prefers-reduced-motion`, the loader, GSAP animation, cursor glow and magnetic buttons are all disabled. The cursor glow and magnetic buttons only run on devices with a mouse.
+The Express route `POST /api/contact` still exists and saves to `backend/data/messages.json` (git-ignored), but the website does not use it.
+
+## GitHub activity
+- Contribution graph: `GET /api/github/contributions` (Express, uses `GITHUB_TOKEN`)
+- Profile stats and languages: GitHub public REST API, called from the browser
+- If a source fails, that block shows a link to the GitHub profile
+
+## Project structure
+```
+frontend/
+  index.html          page content
+  css/                style.css, fx.css, intro.css, v2.css
+  js/                 main.js, fx.js, intro.js, v2.js
+  assets/             logo.svg, favicon.svg, profile.jpg, Resume.pdf
+  assets/projects/    project screenshots
+backend/
+  server.js           Express server, security headers, API routes
+  package.json
+```
+
+## Updating content
+- **Resume:** replace `frontend/assets/Resume.pdf`
+- **Photo:** replace `frontend/assets/profile.jpg`
+- **Project screenshots:** replace files in `frontend/assets/projects/` and keep the same filenames: `storybloom.png`, `tradesphere.png`, `voting.png`, `syllabus-notes.png`, `regex.png`, `auth.png`
+- **Projects, skills, timeline, Currently exploring:** edit `frontend/index.html`
+- **Colors:** edit the variables at the top of `frontend/css/style.css`
+
+## Deploy
+Host the whole app on a service that runs Node.js (for example Render or Railway). Hosting only the `frontend` folder will break the GitHub graph.
+
+- Root directory: `backend`
+- Build command: `npm install`
+- Start command: `npm start`
+- Environment variables: `GITHUB_TOKEN`, `GITHUB_USERNAME`, `FRONTEND_ORIGIN` (your live URL)
+
+After deploying, send a test message and confirm it appears in the Formspree dashboard.
+
+## Health check
+`GET /api/health`
