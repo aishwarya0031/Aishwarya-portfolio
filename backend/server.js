@@ -9,10 +9,12 @@ const fs = require("fs");
 const path = require("path");
 
 const app = express();
-const PORT = process.env.PORT || 5001;
 
-const allowedOrigin =
-  process.env.FRONTEND_ORIGIN || "http://127.0.0.1:5500";
+// Render provides PORT automatically.
+const PORT = Number(process.env.PORT) || 5001;
+const HOST = "0.0.0.0";
+
+const allowedOrigin = process.env.FRONTEND_ORIGIN || "";
 
 const dataDir = path.join(__dirname, "data");
 const messagesFile = path.join(dataDir, "messages.json");
@@ -47,14 +49,26 @@ app.use(
   })
 );
 
+// --------------------------------------------------
+// CORS
+// --------------------------------------------------
+
 app.use(
   cors({
     origin(origin, callback) {
-      if (
-        !origin ||
-        origin === allowedOrigin ||
-        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
-      ) {
+      // Requests without an Origin header are allowed.
+      // This includes health checks and server-to-server calls.
+      if (!origin) {
+        return callback(null, true);
+      }
+
+      // When FRONTEND_ORIGIN is configured, allow that origin.
+      if (allowedOrigin && origin === allowedOrigin) {
+        return callback(null, true);
+      }
+
+      // Allow localhost during development.
+      if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
         return callback(null, true);
       }
 
@@ -82,15 +96,17 @@ if (!fs.existsSync(messagesFile)) {
 // --------------------------------------------------
 
 app.get("/api/health", (_req, res) => {
-  res.json({
+  res.status(200).json({
     status: "ok",
-    service: "Aishwarya Portfolio API"
+    service: "Aishwarya Portfolio API",
+    timestamp: new Date().toISOString()
   });
 });
 
 // --------------------------------------------------
 // GITHUB CONTRIBUTIONS API
-// Includes eligible private contributions
+// Includes eligible private contributions.
+// Uses GitHub's authenticated contribution calendar.
 // --------------------------------------------------
 
 app.get("/api/github/contributions", async (_req, res) => {
@@ -128,32 +144,29 @@ app.get("/api/github/contributions", async (_req, res) => {
   `;
 
   try {
-    const response = await fetch(
-      "https://api.github.com/graphql",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-          Accept: "application/vnd.github+json"
-        },
-        body: JSON.stringify({
-          query,
-          variables: {
-            login: username,
-            from: from.toISOString(),
-            to: to.toISOString()
-          }
-        })
-      }
-    );
+    const response = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        Accept: "application/vnd.github+json"
+      },
+      body: JSON.stringify({
+        query,
+        variables: {
+          login: username,
+          from: from.toISOString(),
+          to: to.toISOString()
+        }
+      })
+    });
 
     const result = await response.json();
 
     if (
       !response.ok ||
       result.errors ||
-      !result.data?.user
+      !result.data?.user?.contributionsCollection?.contributionCalendar
     ) {
       console.error(
         "GitHub GraphQL error:",
@@ -177,8 +190,12 @@ app.get("/api/github/contributions", async (_req, res) => {
       }))
     );
 
-    return res.json({
+    return res.status(200).json({
       username,
+      range: {
+        from: from.toISOString(),
+        to: to.toISOString()
+      },
       total: {
         lastYear: calendar.totalContributions
       },
@@ -193,7 +210,7 @@ app.get("/api/github/contributions", async (_req, res) => {
       error.message
     );
 
-    return res.status(500).json({
+    return res.status(502).json({
       message: "GitHub contribution service is unavailable."
     });
   }
@@ -291,6 +308,16 @@ app.use(
 );
 
 // --------------------------------------------------
+// 404 HANDLER
+// --------------------------------------------------
+
+app.use((req, res) => {
+  res.status(404).json({
+    message: "Route not found."
+  });
+});
+
+// --------------------------------------------------
 // ERROR HANDLER
 // --------------------------------------------------
 
@@ -313,7 +340,7 @@ app.use((error, _req, res, _next) => {
     });
   }
 
-  console.error(error);
+  console.error("Server error:", error);
 
   return res.status(500).json({
     message: "Internal server error."
@@ -321,11 +348,15 @@ app.use((error, _req, res, _next) => {
 });
 
 // --------------------------------------------------
-// START SERVER
+// START SERVER - RENDER COMPATIBLE
 // --------------------------------------------------
 
-app.listen(PORT, () => {
-  console.log(
-    `Portfolio running at http://localhost:${PORT}`
-  );
+app.listen(PORT, HOST, () => {
+  console.log("======================================");
+  console.log(" Aishwarya Portfolio API");
+  console.log("======================================");
+  console.log(`Server listening on ${HOST}:${PORT}`);
+  console.log(`Health check: /api/health`);
+  console.log(`GitHub API: /api/github/contributions`);
+  console.log("======================================");
 });
